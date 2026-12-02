@@ -160,6 +160,7 @@ export default tseslint.config(
       "bench/**/*.mjs",
       "demo/edit/js/edit.js",
       "demo/edit/src/*.js",
+      "scene/**/*.mjs",
       "scripts/**/*.mjs",
       "test/integrations/**/*.mjs",
       "eslint.config.mjs",

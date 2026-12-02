@@ -1,0 +1,363 @@
+{
+  "title": "loop-pin-lab",
+  "bendPoints": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 5,
+      "y": 5
+    },
+    {
+      "x": -1,
+      "y": 4
+    },
+    {
+      "x": 4,
+      "y": 0
+    }
+  ],
+  "curve": {
+    "kind": "cubic-bezier",
+    "weights": "pts Curve.bezier",
+    "steps": 2000,
+    "selfIntersections": 1,
+    "crossing": {
+      "x": 1.9408450384881362,
+      "y": 2.4685174363778586,
+      "x4": "1.9408",
+      "y4": "2.4685",
+      "t1": 0.221036596819202,
+      "t2": 0.7385593627767575,
+      "nailed": true
+    },
+    "highest": {
+      "x": 2.040829055697244,
+      "y": 3.3853532431272537,
+      "x4": "2.0408",
+      "y4": "3.3854",
+      "t": 0.4724747683480533,
+      "nailed": false
+    },
+    "drop": {
+      "dx": 0.09998401720910799,
+      "dy": 0.9168358067493951
+    }
+  },
+  "ends": [
+    {
+      "x": 0,
+      "y": 0,
+      "onGround": true,
+      "nailed": false
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "onGround": true,
+      "nailed": false
+    }
+  ],
+  "pullPoints": [
+    {
+      "x": 5,
+      "y": 5,
+      "onRibbon": false,
+      "canReachCrossing": false
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "onRibbon": false,
+      "canReachCrossing": false
+    }
+  ],
+  "bendPolygonArea": 4.5,
+  "stepPoints": [
+    {
+      "k": 1,
+      "t": 0.08333333333333333,
+      "point": [
+        1.0335648148148147,
+        1.126736111111111
+      ]
+    },
+    {
+      "k": 2,
+      "t": 0.16666666666666666,
+      "point": [
+        1.6851851851851853,
+        2.013888888888889
+      ]
+    },
+    {
+      "k": 3,
+      "t": 0.25,
+      "point": [
+        2.03125,
+        2.671875
+      ]
+    },
+    {
+      "k": 4,
+      "t": 0.3333333333333333,
+      "point": [
+        2.148148148148148,
+        3.111111111111111
+      ]
+    },
+    {
+      "k": 5,
+      "t": 0.4166666666666667,
+      "point": [
+        2.112268518518518,
+        3.3420138888888884
+      ]
+    },
+    {
+      "k": 6,
+      "t": 0.5,
+      "point": [
+        2,
+        3.375
+      ]
+    },
+    {
+      "k": 7,
+      "t": 0.5833333333333334,
+      "point": [
+        1.8877314814814814,
+        3.220486111111111
+      ]
+    },
+    {
+      "k": 8,
+      "t": 0.6666666666666666,
+      "point": [
+        1.8518518518518519,
+        2.888888888888889
+      ]
+    },
+    {
+      "k": 9,
+      "t": 0.75,
+      "point": [
+        1.96875,
+        2.390625
+      ]
+    },
+    {
+      "k": 10,
+      "t": 0.8333333333333334,
+      "point": [
+        2.3148148148148153,
+        1.7361111111111107
+      ]
+    },
+    {
+      "k": 11,
+      "t": 0.9166666666666666,
+      "point": [
+        2.9664351851851847,
+        0.9357638888888893
+      ]
+    }
+  ],
+  "sampledSelfIntersections": [
+    {
+      "x": 1.9408451479625866,
+      "y": 2.4685180334304415
+    }
+  ],
+  "shotLog": [
+    "交叉点（钉子就钉在这里，带子在此穿过两次）：(1.9408, 2.4685)",
+    "最高处（比交叉点更高、更靠右；钉子不钉在这里）：(2.0408, 3.3854)",
+    "两端（都落在地面上，不是钉子）：(0.0000, 0.0000)  (4.0000, 0.0000)"
+  ],
+  "checks": [
+    {
+      "name": "exactly one self-intersection on the ribbon",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "crossing rounds to (1.9408, 2.4685)",
+      "ok": true,
+      "detail": [
+        "1.9408",
+        "2.4685"
+      ]
+    },
+    {
+      "name": "crossing within 0.001 of the brief",
+      "ok": true,
+      "detail": [
+        1.9408450384881362,
+        2.4685174363778586
+      ]
+    },
+    {
+      "name": "crossing is one point, not two nails",
+      "ok": true,
+      "detail": [
+        [
+          1.9408450384881357,
+          2.4685174363778577
+        ],
+        [
+          1.9408450384881364,
+          2.468517436377859
+        ]
+      ]
+    },
+    {
+      "name": "sampled ribbon reproduces the crossing",
+      "ok": true,
+      "detail": [
+        [
+          1.940845,
+          2.468518
+        ]
+      ]
+    },
+    {
+      "name": "highest point rounds to (2.0408, 3.3854)",
+      "ok": true,
+      "detail": [
+        "2.0408",
+        "3.3854"
+      ]
+    },
+    {
+      "name": "highest point within 0.001 of the brief",
+      "ok": true,
+      "detail": [
+        2.040829055697244,
+        3.3853532431272537
+      ]
+    },
+    {
+      "name": "sampled ribbon reaches the highest point",
+      "ok": true,
+      "detail": [
+        2.0407924687500008,
+        3.3853532343750006
+      ]
+    },
+    {
+      "name": "highest point is above and right of the crossing",
+      "ok": true,
+      "detail": [
+        0.09998401720910799,
+        0.9168358067493951
+      ]
+    },
+    {
+      "name": "the nail is at the crossing, not the highest point",
+      "ok": true,
+      "detail": 0.9222714894406556
+    },
+    {
+      "name": "highest-to-crossing drop is 0.9168 vertically",
+      "ok": true,
+      "detail": 0.9168358067493951
+    },
+    {
+      "name": "crossing sits above the ground",
+      "ok": true,
+      "detail": 2.4685174363778586
+    },
+    {
+      "name": "both ends rest on the ground",
+      "ok": true,
+      "detail": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "ends are not the nail",
+      "ok": true,
+      "detail": [
+        1.9408450384881362,
+        2.059154961511864
+      ]
+    },
+    {
+      "name": "right end is farther from the pin horizontally than the left end",
+      "ok": true,
+      "detail": [
+        2.059154961511864,
+        1.9408450384881362
+      ]
+    },
+    {
+      "name": "the two pull points cannot reach the crossing",
+      "ok": true,
+      "detail": [
+        3.9707471650138566,
+        3.315721397083738
+      ]
+    },
+    {
+      "name": "crossing lies within the pull-point quad",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "bend points' polygon area is 4.5 (unchanged)",
+      "ok": true,
+      "detail": 4.5
+    },
+    {
+      "name": "the four bend points are fixed",
+      "ok": true,
+      "detail": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "strand through the crossing climbs on one pass and descends on the other",
+      "ok": true,
+      "detail": [
+        7.482397108709455,
+        -6.678907668856379
+      ]
+    },
+    {
+      "name": "the crossing divides the ribbon into two strands (before / after)",
+      "ok": true,
+      "detail": [
+        0.221036596819202,
+        0.7385593627767575
+      ]
+    },
+    {
+      "name": "step points stay put on the ribbon",
+      "ok": true,
+      "detail": 11
+    }
+  ]
+}

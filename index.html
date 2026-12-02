@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>丝带交叉与钉子 · 交叉 (1.9408, 2.4685) vs 最高处 (2.0408, 3.3854)</title>
+<style>
+  :root { --ink:#111827; --muted:#5b6472; --line:#d8dde3; --pin:#b3261e; --apex:#0b6b3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f4f6f9; color:var(--ink);
+    font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',system-ui,-apple-system,'Segoe UI',sans-serif;
+    line-height:1.7; }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 56px; }
+  header h1 { font-size:27px; margin:0 0 6px; }
+  header p { margin:0; color:var(--muted); font-size:15px; }
+  .figure-card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:12px; margin:22px 0;
+    box-shadow:0 8px 30px rgba(17,24,39,.06); overflow:auto; }
+  .figure-card svg { display:block; width:100%; height:auto; min-width:760px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; }
+  .card h2 { font-size:18px; margin:0 0 12px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th,td { border-bottom:1px solid #eef1f5; padding:8px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  ul { margin:8px 0; padding-left:1.3em; }
+  li { margin:7px 0; }
+  .tag { display:inline-block; font-size:12.5px; font-weight:700; border-radius:999px; padding:1px 10px; margin-right:6px; }
+  .tag.ring { background:#fff; color:#111827; border:2.5px solid #111827; }
+  .tag.dot { background:var(--pin); color:#fff; }
+  .tag.apex { background:#fff; color:var(--apex); border:2.5px solid var(--apex); }
+  code { background:#eef1f5; padding:1px 6px; border-radius:6px; font-size:13px; }
+  footer { color:var(--muted); font-size:13px; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>丝带交叉一次，钉子钉在交叉上 —— 不是最高处</h1>
+    <p>丝带按四个点拉弯：起点 <b>(0,0)</b> → 拉点 <b>(5,5)</b> → 拉点 <b>(-1,4)</b> → 终点 <b>(4,0)</b>。
+    带子是一条自己叠上的三次贝塞尔弯线，相邻两点之间不走直边。</p>
+  </header>
+
+  <section class="figure-card" aria-label="丝带交叉与钉子示意图">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img"
+     aria-label="One ribbon crosses itself once at 1.9408, 2.4685 where the nail sits; its highest point 2.0408, 3.3854 is above and right of the nail">
+  <title>loop-pin-lab — ribbon self-crossing (nail) and highest point</title>
+  <desc>One cubic Bezier through (0,0), (5,5), (-1,4), (4,0). It crosses itself at (1.9408, 2.4685), where the single nail sits. The highest point (2.0408, 3.3854) is 0.9168 above the nail and is not nailed.</desc>
+  <rect x="0" y="0" width="960" height="820" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="480.00" y="42.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="24" font-weight="700" fill="#151515" text-anchor="middle">丝带只交叉一次，钉子钉在交叉上</text>
+  <text x="480.00" y="68.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="14" font-weight="400" fill="#5b6472" text-anchor="middle">四个拉弯点 (0,0) (5,5) (-1,4) (4,0) 拉出的三次贝塞尔 —— 交叉在拱顶下方</text>
+
+  <!-- ground at y=0: only the two ribbon ends rest on it -->
+  <line x1="205.00" y1="650.00" x2="755.00" y2="650.00" stroke="#5b6472" stroke-width="2.5"/>
+  <text x="208.00" y="676.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="12" font-weight="400" fill="#5b6472" text-anchor="start" font-style="italic" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">地面</text>
+
+  <!-- the ribbon: one continuous cubic Bezier; it overlaps itself once -->
+  <path d="M 280.00 650.00
+           C 780.00 150.00,
+             180.00 250.00,
+             680.00 650.00"
+        fill="none" stroke="#151515" stroke-width="4.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- hollow rings: the four pull-bend points (coordinates unchanged) -->
+  <circle cx="280.00" cy="650.00" r="9" fill="#ffffff" stroke="#151515" stroke-width="2.4"/>
+  <circle cx="780.00" cy="150.00" r="9" fill="#ffffff" stroke="#151515" stroke-width="2.4"/>
+  <circle cx="180.00" cy="250.00" r="9" fill="#ffffff" stroke="#151515" stroke-width="2.4"/>
+  <circle cx="680.00" cy="650.00" r="9" fill="#ffffff" stroke="#151515" stroke-width="2.4"/>
+
+  <!-- solid dot: the single self-crossing; the nail is driven here -->
+  <circle cx="474.08" cy="403.15" r="7.5" fill="#b3261e" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="474.08" cy="403.15" r="2.2" fill="#ffffff"/>
+
+  <!-- small ring: the highest point, above and right of the nail, not nailed -->
+  <circle cx="484.08" cy="311.46" r="6.5" fill="#ffffff" stroke="#0b6b3a" stroke-width="2.6"/>
+  <circle cx="484.08" cy="311.46" r="1.8" fill="#0b6b3a"/>
+
+  <!-- leader lines and 4-decimal labels (kept clear of the strands near the nail) -->
+  <line x1="482.08" y1="408.15" x2="520.00" y2="434.00" stroke="#5b6472" stroke-width="1"/>
+  <text x="526.00" y="438.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="14" font-weight="700" fill="#b3261e" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">交叉点＝钉子 (1.9408, 2.4685)</text>
+  <line x1="490.08" y1="306.46" x2="516.00" y2="280.00" stroke="#5b6472" stroke-width="1"/>
+  <text x="522.00" y="276.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="14" font-weight="700" fill="#0b6b3a" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">最高处 (2.0408, 3.3854)</text>
+  <text x="522.00" y="296.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="12" font-weight="400" fill="#5b6472" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">比钉子高 0.9168 —— 不钉</text>
+  <text x="262.00" y="642.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">起点 (0, 0)</text>
+  <text x="698.00" y="642.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">终点 (4, 0)</text>
+  <text x="764.00" y="142.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">拉点 (5, 5)</text>
+  <text x="196.00" y="244.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">拉点 (-1, 4)</text>
+
+  <!-- legend -->
+  <rect x="30" y="700" width="900" height="92" rx="12" fill="#fbfcfe" stroke="#d8dde3" stroke-width="1.4"/>
+  <circle cx="58.00" cy="728.00" r="7" fill="#ffffff" stroke="#151515" stroke-width="2.2"/>
+  <text x="74.00" y="733.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">拉弯点（空心圈，坐标不换）</text>
+  <circle cx="58.00" cy="758.00" r="6.5" fill="#b3261e" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="74.00" y="763.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">钉子：唯一的自交点（实心）</text>
+  <circle cx="330.00" cy="728.00" r="6.5" fill="#ffffff" stroke="#0b6b3a" stroke-width="2.2"/>
+  <text x="346.00" y="733.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">最高处（小圆，在右上方）</text>
+  <line x1="330.00" y1="758.00" x2="370.00" y2="758.00" stroke="#151515" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="380.00" y="763.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">丝带：一条自己叠上一次的弯线</text>
+  <text x="914.00" y="733.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="13" font-weight="700" fill="#b3261e" text-anchor="end">钉子 ≠ 最高处</text>
+  <text x="914.00" y="763.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',system-ui,-apple-system,'DejaVu Sans',sans-serif" font-size="12" font-weight="400" fill="#5b6472" text-anchor="end">落差 dx 0.1000，dy 0.9168</text>
+</svg>
+
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>单子（场记）三行</h2>
+      <table>
+        <thead><tr><th>项目</th><th>坐标</th><th>说明</th></tr></thead>
+        <tbody>
+<tr><td>交叉点（钉子）</td><td class="num">(1.9408, 2.4685)</td><td>带子在这里穿过两次；钉在这里</td></tr>
+<tr><td>最高处（不钉）</td><td class="num">(2.0408, 3.3854)</td><td>比交叉点高 0.9168、靠右 0.1000</td></tr>
+<tr><td>两端（地面）</td><td class="num">(0.0000, 0.0000)  (4.0000, 0.0000)</td><td>落在地面上，都不当钉子</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">
+        交叉只有一个点，不写成两个钉子；最高处与两个端点都不钉。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>图面约定</h2>
+      <ul>
+        <li><span class="tag ring">空心圈</span>四个拉弯点坐标不换：(0,0)、(5,5)、(-1,4)、(4,0)。其中 (5,5) 与 (-1,4) 是拉点，人站在拉点上够不着交叉，也都不落在带子上。</li>
+        <li><span class="tag dot">实心点</span>带子唯一的一处交叉 <b>(1.9408, 2.4685)</b>，钉子就钉在这里。交叉在两个拉点围出来的范围里面，离地面还有一截。</li>
+        <li><span class="tag apex">小圆</span>最高处 <b>(2.0408, 3.3854)</b>，比实心点更高、更靠右（高 0.9168、右 0.1000），单独悬在钉子上方，不挨着钉子。</li>
+        <li>实心点处带子叠成两股：一股还在往上走，一股已经往地面收；两股分开的空档就在钉子周围。</li>
+        <li>夜场从左侧看：带子离开 (0,0) 后先被 (5,5) 拉高，再被 (-1,4) 拉向左边，然后收到 (4,0)；交叉发生在升高和收回这两股叠在一起的地方。</li>
+        <li>右边的端点 (4,0) 离交叉点横向 2.0592，左边的端点 (0,0) 离交叉点横向 1.9408；两端都在地面上。</li>
+        <li>按步数撒在丝带上的旧点、别的直线相交与多边形面积都保持不动；四个拉弯的点不换。</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    生成物：<code>scene/ribbon-pin-scene.svg</code>（独立矢量图）、<code>scene/ribbon-pin-scene.png</code>（位图）、
+    <code>scene/ribbon-pin-log.txt</code>（三行场记）、<code>scene/ribbon-pin-data.json</code>（核对清单）。
+    重新生成：<code>node scene/ribbon-pin-scene.mjs &amp;&amp; node scene/render-png.mjs</code>；
+    测试：<code>npm test -- LoopPinScene</code>。
+  </footer>
+</div>
+</body>
+</html>
